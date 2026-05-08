@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel
 
 
@@ -14,3 +16,4 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     message: str
     config_json: str | None = None
+    response_type: Literal["config", "question", "recommendation", "text"] = "text"

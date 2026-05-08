@@ -21,7 +21,7 @@ export function ChatWindow({ messages, isLoading, onSend, onClear }: ChatWindowP
           </button>
         )}
       </div>
-      <MessageList messages={messages} />
+      <MessageList messages={messages} onQuickReply={!isLoading ? onSend : undefined} />
       {isLoading && <LoadingIndicator />}
       <ChatInput onSend={onSend} disabled={isLoading} />
     </div>

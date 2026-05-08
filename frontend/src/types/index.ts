@@ -288,13 +288,17 @@ export type TLowCodeConfig = {
 
 // ---- Chat types ----
 
+export type ResponseType = "config" | "question" | "recommendation" | "text";
+
 export type ChatMessage = {
   role: "user" | "assistant";
   content: string;
   configJson?: string | null;
+  responseType?: ResponseType;
 };
 
 export type ChatResponse = {
   message: string;
   config_json: string | null;
+  response_type: ResponseType;
 };

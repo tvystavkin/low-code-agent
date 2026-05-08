@@ -4,9 +4,10 @@ import { MessageBubble } from "./MessageBubble";
 
 interface MessageListProps {
   messages: ChatMessage[];
+  onQuickReply?: (text: string) => void;
 }
 
-export function MessageList({ messages }: MessageListProps) {
+export function MessageList({ messages, onQuickReply }: MessageListProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export function MessageList({ messages }: MessageListProps) {
         </div>
       )}
       {messages.map((msg, i) => (
-        <MessageBubble key={i} message={msg} />
+        <MessageBubble key={i} message={msg} onQuickReply={onQuickReply} />
       ))}
       <div ref={bottomRef} />
     </div>

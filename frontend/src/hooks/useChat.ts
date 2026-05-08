@@ -36,6 +36,7 @@ export function useChat(): UseChatReturn {
         role: "assistant",
         content: response.message,
         configJson: response.config_json,
+        responseType: response.response_type,
       };
       setMessages((prev) => [...prev, assistantMessage]);
 

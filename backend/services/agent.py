@@ -54,6 +54,24 @@ def _extract_json(text: str) -> str | None:
     return None
 
 
+def _detect_response_type(text: str, has_config: bool) -> tuple[str, str]:
+    """Detect response type from markers and return (type, cleaned_text)."""
+    stripped = text.strip()
+
+    if stripped.startswith("[ВОПРОС]"):
+        cleaned = stripped.removeprefix("[ВОПРОС]").strip()
+        return "question", cleaned
+
+    if stripped.startswith("[РЕКОМЕНДАЦИЯ]"):
+        cleaned = stripped.removeprefix("[РЕКОМЕНДАЦИЯ]").strip()
+        return "recommendation", cleaned
+
+    if has_config:
+        return "config", text
+
+    return "text", text
+
+
 async def generate_config(request: ChatRequest) -> ChatResponse:
     messages = [SystemMessage(content=get_system_prompt())]
 
@@ -66,8 +84,10 @@ async def generate_config(request: ChatRequest) -> ChatResponse:
     response_text = response.content
 
     config_json = _extract_json(response_text)
+    response_type, cleaned_text = _detect_response_type(response_text, config_json is not None)
 
     return ChatResponse(
-        message=response_text,
+        message=cleaned_text,
         config_json=config_json,
+        response_type=response_type,
     )
